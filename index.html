@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Agil Dev Era</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      overflow: hidden;
+      height: 100vh;
+      background: linear-gradient(135deg,
+          #ff6ec4,
+          #7873f5);
+      position: relative;
+      cursor: default;
+    }
+
+    /* =====================
+   GALAXY BACKGROUND
+===================== */
+
+    #galaxy {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle infinite;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: .2;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(2);
+      }
+
+    }
+
+    /* =====================
+   HEARTS
+===================== */
+
+    .flying-heart {
+      position: absolute;
+      font-size: 25px;
+      pointer-events: none;
+      animation: heartFall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes heartFall {
+
+      0% {
+        transform:
+          translateY(-100px) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform:
+          translateY(120vh) rotate(360deg);
+        opacity: 0;
+      }
+
+    }
+
+    /* =====================
+   HAPPY PAGE
+===================== */
+
+    #happyPage {
+      display: none;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 5;
+      padding: 20px;
+    }
+
+    .card {
+      width: 340px;
+      max-width: 90%;
+      background: rgba(255, 255, 255, .15);
+      backdrop-filter: blur(15px);
+      border-radius: 30px;
+      padding: 20px;
+      text-align: center;
+      box-shadow:
+        0 0 20px rgba(255, 255, 255, .4);
+      animation:
+        heartbeat 1.5s infinite,
+        floatCard 3s ease-in-out infinite;
+    }
+
+    .card img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    .card h1 {
+      margin-top: 15px;
+      color: white;
+      font-size: 30px;
+    }
+
+    .card p {
+      margin-top: 10px;
+      color: white;
+      line-height: 1.6;
+    }
+
+    @keyframes heartbeat {
+
+      0% {
+        transform: scale(1);
+      }
+
+      25% {
+        transform: scale(1.03);
+      }
+
+      50% {
+        transform: scale(1.08);
+      }
+
+      75% {
+        transform: scale(1.03);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+
+    }
+
+    @keyframes floatCard {
+
+      0%,
+      100% {
+        translate: 0 0;
+      }
+
+      50% {
+        translate: 0 -10px;
+      }
+
+    }
+
+    .glow {
+      animation: glow 2s infinite;
+    }
+
+    @keyframes glow {
+
+      0%,
+      100% {
+        text-shadow:
+          0 0 10px pink,
+          0 0 20px pink;
+      }
+
+      50% {
+        text-shadow:
+          0 0 30px white,
+          0 0 50px pink;
+      }
+
+    }
+
+    /* =====================
+   SAD PAGE
+===================== */
+
+    #sadPage {
+      display: none;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #111;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 20;
+    }
+
+    .broken {
+      font-size: 150px;
+      animation: shake .5s infinite;
+    }
+
+    .sadText {
+      color: white;
+      font-size: 28px;
+      text-align: center;
+      padding: 20px;
+    }
+
+    @keyframes shake {
+
+      0% {
+        transform: translateX(-5px);
+      }
+
+      50% {
+        transform: translateX(5px);
+      }
+
+      100% {
+        transform: translateX(-5px);
+      }
+
+    }
+
+    /* =====================
+   BUTTON KABUR
+===================== */
+
+    .move-btn {
+      position: relative;
+      transition: .2s;
+    }
+
+    /* =====================
+   CONFETTI
+===================== */
+
+    .confetti {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+
+      0% {
+        transform:
+          translateY(-100px) rotate(0deg);
+      }
+
+      100% {
+        transform:
+          translateY(120vh) rotate(720deg);
+      }
+
+    }
+
+    /* =====================
+   MUSIC ICON
+===================== */
+
+    .musicIcon {
+
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      z-index: 999;
+      animation: spin 5s linear infinite;
+      box-shadow: 0 0 20px white;
+    }
+
+    @keyframes spin {
+
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+
+    }
+
+    @media(max-width:768px) {
+
+      .card {
+        width: 95%;
+      }
+
+      .card img {
+        height: 250px;
+      }
+
+      .card h1 {
+        font-size: 24px;
+      }
+
+      .broken {
+        font-size: 100px;
+      }
+
+      .sadText {
+        font-size: 20px;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="galaxy"></div>
+
+  <div class="musicIcon">
+    🎵
+  </div>
+
+  <audio id="lagu" loop>
+    <source src="lagu.mp3" type="audio/mpeg">
+  </audio>
+
+  <div id="happyPage">
+
+    <div class="card">
+
+      <img src="foto2.jpeg">
+
+      <h1 id="namaUser" class="glow">
+        ❤️
+      </h1>
+
+      <p>
+        Aku seneng banget kamu sayang sama aku 🥰
+        <br><br>
+        Terimakasih Yaa Adek Udah Sayang Sama Mamas,love you adekkkkk💕
+      </p>
+
+    </div>
+
+  </div>
+
+  <div id="sadPage">
+
+    <div class="broken">
+      💔
+    </div>
+
+    <div class="sadText">
+      Hati aku retak...
+      <br>
+      Tapi aku tetap sayang kamu 😭
+    </div>
+
+  </div>
+
+  <script>
+
+    /* =====================
+       GALAXY
+    ===================== */
+
+    const galaxy =
+      document.getElementById('galaxy');
+
+    for (let i = 0; i < 150; i++) {
+
+      const star =
+        document.createElement('div');
+
+      star.className = 'star';
+
+      const size =
+        Math.random() * 4;
+
+      star.style.width = size + 'px';
+      star.style.height = size + 'px';
+
+      star.style.left =
+        Math.random() * 100 + '%';
+
+      star.style.top =
+        Math.random() * 100 + '%';
+
+      star.style.animationDuration =
+        (Math.random() * 3 + 1) + 's';
+
+      galaxy.appendChild(star);
+
+    }
+
+    /* =====================
+       HATI TERBANG
+    ===================== */
+
+    function createHeart() {
+
+      const heart =
+        document.createElement('div');
+
+      heart.className =
+        'flying-heart';
+
+      const emojis = [
+        '❤️',
+        '💕',
+        '💖',
+        '💗',
+        '💘'
+      ];
+
+      heart.innerHTML =
+        emojis[
+        Math.floor(
+          Math.random() * emojis.length
+        )
+        ];
+
+      heart.style.left =
+        Math.random() * 100 + '%';
+
+      heart.style.fontSize =
+        (Math.random() * 25 + 20) + 'px';
+
+      heart.style.animationDuration =
+        (Math.random() * 4 + 4) + 's';
+
+      document.body.appendChild(
+        heart
+      );
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+
+    }
+
+    setInterval(createHeart, 250);
+
+    /* =====================
+       CONFETTI
+    ===================== */
+
+    function confetti() {
+
+      for (let i = 0; i < 120; i++) {
+
+        const c =
+          document.createElement('div');
+
+        c.className = 'confetti';
+
+        const colors = [
+          '#ff4081',
+          '#ffeb3b',
+          '#00e5ff',
+          '#ffffff',
+          '#ff9800'
+        ];
+
+        c.style.background =
+          colors[
+          Math.floor(
+            Math.random() * colors.length
+          )
+          ];
+
+        c.style.left =
+          Math.random() * 100 + '%';
+
+        c.style.width =
+          (Math.random() * 10 + 5) + 'px';
+
+        c.style.height =
+          c.style.width;
+
+        c.style.animationDuration =
+          (Math.random() * 3 + 2) + 's';
+
+        document.body.appendChild(c);
+
+        setTimeout(() => {
+          c.remove();
+        }, 5000);
+
+      }
+
+    }
+
+    /* =====================
+       GETAR CARD
+    ===================== */
+
+    function shakeCard() {
+
+      const card =
+        document.querySelector('.card');
+
+      if (!card) return;
+
+      card.classList.add('animate__animated');
+      card.classList.add('animate__headShake');
+
+      setTimeout(() => {
+
+        card.classList.remove(
+          'animate__animated'
+        );
+
+        card.classList.remove(
+          'animate__headShake'
+        );
+
+      }, 1000);
+
+    }
+
+    document.addEventListener(
+      'click',
+      shakeCard
+    );
+
+    /* =====================
+       MUSIK
+    ===================== */
+
+    const musik =
+      document.getElementById('lagu');
+
+    let musicStarted = false;
+
+    function startMusic() {
+
+      if (musicStarted) return;
+
+      musik.play()
+        .then(() => {
+
+          musicStarted = true;
+
+        })
+        .catch(() => { });
+
+    }
+
+    document.addEventListener(
+      'click',
+      startMusic,
+      { once: true }
+    );
+
+    document.addEventListener(
+      'touchstart',
+      startMusic,
+      { once: true }
+    );
+
+    /* =====================
+       SWEET ALERT THEME
+    ===================== */
+
+    const Toast = Swal.mixin({
+
+      background: '#fff0f8',
+
+      confirmButtonColor: '#ff4081',
+
+      showClass: {
+        popup:
+          'animate__animated animate__bounceIn'
+      },
+
+      hideClass: {
+        popup:
+          'animate__animated animate__bounceOut'
+      }
+
+    });
+
+    /* =====================
+       INPUT NAMA
+    ===================== */
+
+    async function mulai() {
+
+      const namaInput =
+        await Toast.fire({
+
+          title: 'Hai Cantik 😍',
+
+          text:
+            'Masukin nama kamu dulu ya',
+
+          input: 'text',
+
+          inputPlaceholder:
+            'Nama kamu...',
+
+          allowOutsideClick: false,
+
+          confirmButtonText:
+            'Lanjut ❤️'
+
+        });
+
+      if (!namaInput.value) {
+
+        return mulai();
+
+      }
+
+      window.namaUser =
+        namaInput.value;
+
+      document
+        .getElementById('namaUser')
+        .innerHTML =
+        `Aku Sayang ${window.namaUser} ❤️`;
+
+      pertanyaan1();
+
+    }
+
+    /* =====================
+       PERTANYAAN 1
+    ===================== */
+
+    async function pertanyaan1() {
+
+      const jawab =
+        await Toast.fire({
+
+          title:
+            `${window.namaUser}, sayang gak sama aku? 🥺`,
+
+          imageUrl:
+            'https://cdn-icons-png.flaticon.com/512/833/833472.png',
+
+          imageWidth: 120,
+
+          showDenyButton: true,
+
+          confirmButtonText:
+            'Sayang ❤️',
+
+          denyButtonText:
+            'Enggak 💔',
+
+          allowOutsideClick: false
+
+        });
+
+      if (jawab.isConfirmed) {
+
+        happyEnding();
+
+      } else {
+
+        pertanyaan2();
+
+      }
+
+    }
+
+    /* =====================
+       PERTANYAAN 2
+    ===================== */
+
+    async function pertanyaan2() {
+
+      const jawab =
+        await Toast.fire({
+
+          title:
+            'Yakin nggak sayang? 😭',
+
+          html:
+            `
+Aku baik loh 🥺<br>
+Aku lucu 😆<br>
+Aku perhatian 😍<br><br>
+Masa nggak sayang sih?
+`,
+
+          showDenyButton: true,
+
+          confirmButtonText:
+            'Mulai Sayang ❤️',
+
+          denyButtonText:
+            'Tetap Enggak 💔',
+
+          allowOutsideClick: false
+
+        });
+
+      if (jawab.isConfirmed) {
+
+        happyEnding();
+
+      } else {
+
+        pertanyaan3();
+
+      }
+
+    }
+
+    /* =====================
+       PERTANYAAN 3
+    ===================== */
+
+    async function pertanyaan3() {
+
+      const jawab =
+        await Toast.fire({
+
+          title:
+            'Pikir lagi ya 😭',
+
+          html:
+            `
+Kalau kamu pilih enggak,
+aku sedih banget 💔
+`,
+
+          showDenyButton: true,
+
+          confirmButtonText:
+            'Baiklah Sayang ❤️',
+
+          denyButtonText:
+            'Masih Enggak 💔',
+
+          allowOutsideClick: false
+
+        });
+
+      if (jawab.isConfirmed) {
+
+        happyEnding();
+
+      } else {
+
+        sadEnding();
+
+      }
+
+    }
+
+    /* =====================
+       TOMBOL KABUR
+    ===================== */
+
+    document.addEventListener(
+      'mouseover',
+      function (e) {
+
+        if (
+          e.target.innerText ===
+          'Enggak 💔'
+        ) {
+
+          const btn = e.target;
+
+          btn.style.transform =
+            `translate(
+${Math.random() * 120 - 60}px,
+${Math.random() * 50 - 25}px
+)`;
+
+        }
+
+      }
+    );
+
+    /* =====================
+       LOVE BURST
+    ===================== */
+
+    function loveBurst() {
+
+      for (let i = 0; i < 40; i++) {
+
+        const love =
+          document.createElement('div');
+
+        love.innerHTML = '💖';
+
+        love.style.position = 'fixed';
+
+        love.style.left = '50%';
+        love.style.top = '50%';
+
+        love.style.fontSize =
+          (Math.random() * 30 + 20) + 'px';
+
+        love.style.pointerEvents = 'none';
+
+        love.style.zIndex = '9999';
+
+        const x =
+          (Math.random() * 600) - 300;
+
+        const y =
+          (Math.random() * 600) - 300;
+
+        love.style.transition =
+          '2s ease-out';
+
+        document.body.appendChild(
+          love
+        );
+
+        setTimeout(() => {
+
+          love.style.transform =
+            `translate(${x}px,${y}px)
+scale(0) rotate(720deg)`;
+
+          love.style.opacity = '0';
+
+        }, 50);
+
+        setTimeout(() => {
+          love.remove();
+        }, 2200);
+
+      }
+
+    }
+
+    /* =====================
+       HAPPY ENDING
+    ===================== */
+
+    function happyEnding() {
+
+      confetti();
+
+      loveBurst();
+
+      document
+        .getElementById('happyPage')
+        .style.display = 'flex';
+
+      Toast.fire({
+
+        title: 'Yeaayy ❤️',
+
+        html:
+          `
+${window.namaUser}
+sayang sama aku 😍💕
+`,
+
+        icon: 'success',
+
+        timer: 2500,
+
+        showConfirmButton: false
+
+      });
+
+      const card =
+        document.querySelector('.card');
+
+      card.classList.add(
+        'animate__animated'
+      );
+
+      card.classList.add(
+        'animate__zoomIn'
+      );
+
+      setTimeout(() => {
+
+        card.classList.remove(
+          'animate__zoomIn'
+        );
+
+      }, 1000);
+
+      /* Tambah hati besar */
+
+      for (let i = 0; i < 30; i++) {
+
+        setTimeout(() => {
+
+          const h =
+            document.createElement('div');
+
+          h.innerHTML = '❤️';
+
+          h.style.position = 'fixed';
+
+          h.style.left =
+            Math.random() * 100 + '%';
+
+          h.style.bottom = '-50px';
+
+          h.style.fontSize =
+            (Math.random() * 40 + 20) + 'px';
+
+          h.style.zIndex = '999';
+
+          h.style.transition = '6s linear';
+
+          document.body.appendChild(h);
+
+          setTimeout(() => {
+
+            h.style.bottom = '120%';
+            h.style.opacity = '0';
+
+          }, 50);
+
+          setTimeout(() => {
+            h.remove();
+          }, 7000);
+
+        }, i * 100);
+
+      }
+
+    }
+
+    /* =====================
+       SAD ENDING
+    ===================== */
+
+    function sadEnding() {
+
+      document
+        .getElementById('sadPage')
+        .style.display = 'flex';
+
+      document.body.style.background =
+        '#000';
+
+      Toast.fire({
+
+        title: '💔 Hati Aku Retak',
+
+        html:
+          `
+Kenapa nggak sayang sama aku? 😭
+<br><br>
+Aku sedih banget...
+`,
+
+        icon: 'error',
+
+        confirmButtonText:
+          'Maaf Ya 💔',
+
+        allowOutsideClick: false
+
+      });
+
+      /* hujan hati retak */
+
+      setInterval(() => {
+
+        const broken =
+          document.createElement('div');
+
+        broken.innerHTML = '💔';
+
+        broken.style.position = 'fixed';
+
+        broken.style.top = '-50px';
+
+        broken.style.left =
+          Math.random() * 100 + '%';
+
+        broken.style.fontSize =
+          (Math.random() * 40 + 30) + 'px';
+
+        broken.style.zIndex = '999';
+
+        broken.style.transition = '5s linear';
+
+        document.body.appendChild(
+          broken
+        );
+
+        setTimeout(() => {
+
+          broken.style.top = '120%';
+          broken.style.opacity = '0';
+
+        }, 50);
+
+        setTimeout(() => {
+          broken.remove();
+        }, 5500);
+
+      }, 300);
+
+    }
+
+    /* =====================
+       EFEK KLIK LUCU
+    ===================== */
+
+    document.addEventListener(
+      'click',
+      function (e) {
+
+        const spark =
+          document.createElement('div');
+
+        spark.innerHTML = '✨';
+
+        spark.style.position = 'fixed';
+
+        spark.style.left =
+          e.clientX + 'px';
+
+        spark.style.top =
+          e.clientY + 'px';
+
+        spark.style.fontSize = '30px';
+
+        spark.style.pointerEvents = 'none';
+
+        spark.style.zIndex = '99999';
+
+        spark.style.transition =
+          '1s ease-out';
+
+        document.body.appendChild(
+          spark
+        );
+
+        setTimeout(() => {
+
+          spark.style.transform =
+            'translateY(-80px) scale(2)';
+
+          spark.style.opacity = '0';
+
+        }, 50);
+
+        setTimeout(() => {
+          spark.remove();
+        }, 1200);
+
+      }
+    );
+
+    /* =====================
+       CURSOR LOVE
+    ===================== */
+
+    document.addEventListener(
+      'mousemove',
+      function (e) {
+
+        if (window.innerWidth < 768)
+          return;
+
+        const heart =
+          document.createElement('div');
+
+        heart.innerHTML = '💕';
+
+        heart.style.position = 'fixed';
+
+        heart.style.left =
+          e.clientX + 'px';
+
+        heart.style.top =
+          e.clientY + 'px';
+
+        heart.style.fontSize = '12px';
+
+        heart.style.pointerEvents = 'none';
+
+        heart.style.opacity = '.8';
+
+        heart.style.zIndex = '9999';
+
+        document.body.appendChild(
+          heart
+        );
+
+        setTimeout(() => {
+
+          heart.style.transition =
+            '1s linear';
+
+          heart.style.transform =
+            'translateY(-30px)';
+
+          heart.style.opacity = '0';
+
+        }, 10);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 1000);
+
+      }
+    );
+
+    /* =====================
+       MULAI
+    ===================== */
+
+    setTimeout(() => {
+
+      Toast.fire({
+
+        title: '💖 hallo cantik 💖',
+
+        html:
+          `
+Selamat datang ❤️
+<br>
+Siap menjawab
+pertanyaan penting? 😆
+`,
+
+        confirmButtonText:
+          'Aku Siap 😍'
+
+      }).then(() => {
+
+        mulai();
+
+      });
+
+    }, 1000);
+
+  </script>
+
+</body>
+
+</html>
